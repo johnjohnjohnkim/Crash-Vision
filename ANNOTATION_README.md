@@ -41,12 +41,14 @@ Never overwrite a merged file. New labels get a new version (`v2`).
 Nothing syncs live. Labels live on your laptop until you commit and push them.
 
 ## Assignments (already generated)
-Labellers: **john, ethan, james**. `data/assignments/<name>.txt` has 231 clips each
-(630 clips split three ways, plus 63 clips double-labelled for the agreement check).
-Regenerate with:
-`python src/filter_clips.py --data-root videos --clip-list data/video_list.txt --labellers john ethan james --overlap 0.1`
-Don't regenerate after labelling starts. It would change who gets which clips.
-`data/clips.csv` holds the clip metadata (YouTube ID, day/night, weather, crash onset frame).
+`data/video_list.txt` (630 clips) is split into three equal consecutive blocks of 210:
+- **ethan**: first block (000001 to 000443)
+- **john**: second block (000446 to 000984)
+- **james**: third block (000986 to 001500)
+
+Files are `data/assignments/<name>.txt`. There is no overlap, so there is no
+double-labelled agreement check. `data/clips.csv` holds the clip metadata
+(YouTube ID, day/night, weather, crash onset frame).
 
 ## Known gaps
 - Run scripts from the repo root so `src/` imports resolve.
