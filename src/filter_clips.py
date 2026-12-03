@@ -24,6 +24,8 @@ def main():
     ap.add_argument("--overlap", type=float, default=0.10,
                     help="share of clips labelled by two people (for the agreement check)")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--clip-list", help="text file of clip IDs to keep (e.g. data/video_list.txt). "
+                    "If given, replaces the egoinvolve filter.")
     args = ap.parse_args()
 
     annot = find_file(args.data_root, "Crash-1500.txt")
@@ -33,8 +35,16 @@ def main():
     df = pd.DataFrame(rows)
     print(f"Parsed {len(df)} crash clips from {annot}")
 
-    ego = df[df["ego"]].drop(columns=["ego"]).reset_index(drop=True)
-    print(f"Ego-involved: {len(ego)}  (dropped {len(df) - len(ego)} where the dashcam car isn't in the crash)")
+    if args.clip_list:
+        keep = {l.strip().zfill(6) for l in open(args.clip_list) if l.strip()}
+        ego = df[df["clip_id"].isin(keep)].drop(columns=["ego"]).reset_index(drop=True)
+        print(f"Kept {len(ego)} clips from {args.clip_list} (dropped {len(df) - len(ego)})")
+        missing = keep - set(ego["clip_id"])
+        if missing:
+            print(f"[warn] {len(missing)} listed IDs not in the annotation file, e.g. {sorted(missing)[:3]}")
+    else:
+        ego = df[df["ego"]].drop(columns=["ego"]).reset_index(drop=True)
+        print(f"Ego-involved: {len(ego)}  (dropped {len(df) - len(ego)} where the dashcam car isn't in the crash)")
     print(ego[["timing", "weather"]].value_counts().to_string())
 
     out = ensure_dir(ROOT / "data")

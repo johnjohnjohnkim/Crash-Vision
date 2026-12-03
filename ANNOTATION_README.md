@@ -40,8 +40,13 @@ Never overwrite a merged file. New labels get a new version (`v2`).
 ## Syncing
 Nothing syncs live. Labels live on your laptop until you commit and push them.
 
+## Assignments (already generated)
+Labellers: **john, ethan, james**. `data/assignments/<name>.txt` has 231 clips each
+(630 clips split three ways, plus 63 clips double-labelled for the agreement check).
+Regenerate with:
+`python src/filter_clips.py --data-root videos --clip-list data/video_list.txt --labellers john ethan james --overlap 0.1`
+Don't regenerate after labelling starts. It would change who gets which clips.
+`data/clips.csv` holds the clip metadata (YouTube ID, day/night, weather, crash onset frame).
+
 ## Known gaps
-- `filter_clips.py` still filters on the dataset's `egoinvolve` flag, not on
-  `data/video_list.txt`, so generated assignments may include removed clips.
-  The labeller skips missing videos, so it won't crash.
 - Run scripts from the repo root so `src/` imports resolve.
