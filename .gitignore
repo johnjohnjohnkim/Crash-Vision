@@ -1,5 +1,13 @@
 features/
 *.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.m4v
+/Crash-1500/
+.venv/
 __pycache__/
 results/preds/
 .ipynb_checkpoints/
+results/cnn_gru*/
