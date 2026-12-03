@@ -1,0 +1,5 @@
+features/
+*.mp4
+__pycache__/
+results/preds/
+.ipynb_checkpoints/
