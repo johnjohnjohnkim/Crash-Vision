@@ -71,3 +71,30 @@ Don't overthink it: if it takes more than ~30 seconds, it's `unclear`.
 - Never edit `splits/split_v1.csv` after it's committed.
 - No horizontal flips (mirroring changes which side of the road traffic drives on).
 - New labels → new version (`labels_v2.csv`), never overwrite `labels_v1.csv`.
+
+## Alternative baseline: Ethan's CNN + GRU (`src/train_cnn_gru.py`)
+
+A standalone script (12 frames/clip, its own random grouped split). Useful as an independent cross-check of `m2_gru`;
+its split differs from `splits/split_v1.csv`, so don't compare its numbers directly with the main results.
+
+From the repository root (skip the first command if `.venv` already exists):
+
+```powershell
+uv venv --python 3.12 .venv
+uv pip install --python .venv/Scripts/python.exe -r requirements-cnn-gru.txt
+.\.venv\Scripts\python.exe src/train_cnn_gru.py --labels data/labels/ethan.csv
+```
+
+The script handles preprocessing: sample 12 frames per clip, resize to 224 x 224,
+and normalize. A frozen pretrained ResNet-18 encodes the frames; a GRU learns
+their sequence to predict `ego` or `other`. Training defaults to 15 epochs on
+CPU or available CUDA. The first run downloads CNN weights (~45 MB).
+
+Videos go in `Crash-1500/` (override with `--videos`). A labeller or merged CSV
+provides fault labels; `unclear` and `exclude` are skipped. Source IDs in
+`data/clips.csv` keep related clips together across train/validation/test splits.
+Training uses class weights; validation macro-F1 selects the best model.
+
+`results/cnn_gru/` saves the model, split IDs, test metrics, majority-class baseline,
+and predictions with uncalibrated probabilities (`0=ego`, `1=other`). Results and
+videos are ignored by Git. Use a new `--out results/cnn_gru_run2` for another run.
