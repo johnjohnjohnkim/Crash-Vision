@@ -24,6 +24,7 @@ from common import ROOT, ensure_dir, git_commit, load_config, set_seed
 from dataset import FeatureDataset, load_split
 from metrics import compute_metrics
 from models import GRUClassifier, MajorityClass, PooledLogReg
+from tree_models import PooledTrees
 
 
 def train_gru(cfg, Xtr, ytr, Xva, yva, device):
@@ -114,11 +115,17 @@ def main():
         elif kind == "m2":
             m = train_gru(cfg, Xtr, ytr, Xva, yva, device)
             predict = lambda X, m=m: predict_gru(m, X, device)
+        elif kind in ("m3", "m4"):
+            m = PooledTrees.from_config(cfg, seed).fit(Xtr, ytr)
+            predict = m.predict_proba
         else:
             raise ValueError(f"unknown model {kind}")
 
         row = {"date": dt.datetime.now().isoformat(timespec="seconds"), "commit": git_commit(),
                "config": Path(args.config).name, "name": name, "seed": seed}
+        if kind in ("m3", "m4") and m.block_importance():
+            row["rf_block_importance"] = str(m.block_importance())
+            print(f"    importance by clip summary: {m.block_importance()}")
         for split, (X, y, meta) in eval_splits.items():
             p = predict(X)
             out = meta[["clip_id", "timing", "weather"]].copy()

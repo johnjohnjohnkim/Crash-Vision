@@ -8,3 +8,4 @@
 | 2026-11-28 | Labeller disagreement -> 'unclear' (not trained on) | Don't teach the model labels we can't agree on |
 | 2026-11-28 | Split grouped by YouTube video ID | Stops clips from the same source video leaking across train/test |
 | 2026-11-28 | No horizontal flips | Mirroring swaps the driving side, which can flip who's at fault |
+| 2026-12-05 | Add m3 (random forest) and m4 (gradient-boosted trees) on a per-clip summary of the same ResNet-18 features (mean, last 2 s, spread, motion) | Decision-tree ensembles from the course; tests whether the order of events (m2 GRU) matters versus a summary of the frames |

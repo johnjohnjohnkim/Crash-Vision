@@ -1,6 +1,6 @@
 """One command from annotated clips to finished results.
 
-    python run_all.py                 # merge labels -> split -> features -> train m0/m1/m2 -> report (val)
+    python run_all.py                 # merge labels -> split -> features -> train m0-m4 -> report (val)
     python run_all.py --final         # ...then the locked test run + test report (do this ONCE)
 
 Every stage is skipped if its output already exists, so it is safe to re-run after a crash
@@ -20,8 +20,9 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
-RUNS = ["m0", "m1", "m2_gru"]
-CONFIGS = {"m0": "configs/m0.yaml", "m1": "configs/m1.yaml", "m2_gru": "configs/m2_gru.yaml"}
+RUNS = ["m0", "m1", "m2_gru", "m3_rf", "m4_gbt"]
+CONFIGS = {"m0": "configs/m0.yaml", "m1": "configs/m1.yaml", "m2_gru": "configs/m2_gru.yaml",
+           "m3_rf": "configs/m3_rf.yaml", "m4_gbt": "configs/m4_gbt.yaml"}
 
 
 def step(msg):
@@ -113,7 +114,7 @@ def main():
         if have < len(clip_ids):
             raise SystemExit(f"Only {have}/{len(clip_ids)} features extracted. See warnings above.")
 
-    step("5/6 Train m0, m1, m2_gru (validation) + report")
+    step("5/6 Train m0, m1, m2_gru, m3_rf, m4_gbt (validation) + report")
     for r in RUNS:
         run("train.py", "--config", CONFIGS[r], "--labels", labels, "--split", split, "--features", args.features)
     run("evaluate.py", "--runs", *RUNS, "--main", "m2_gru", "--split", "val")
