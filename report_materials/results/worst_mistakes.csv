@@ -1,0 +1,11 @@
+clip_id,truth,pred,confidence,timing,weather,what_it_missed
+000758,ego,other,0.9738541822,Day,Normal,
+000103,ego,other,0.8816882763333334,Day,Snowy,
+000531,ego,other,0.836740888,Night,Snowy,
+001396,other,ego,0.8316033666666667,Day,Normal,
+001247,other,ego,0.7988661433333334,Day,Normal,
+000899,other,ego,0.7939773099999999,Day,Normal,
+000231,other,ego,0.79189019,Night,Normal,
+000530,other,ego,0.7918594433333334,Day,Normal,
+000854,other,ego,0.72869372,Day,Normal,
+000873,other,ego,0.7160456333333333,Day,Normal,

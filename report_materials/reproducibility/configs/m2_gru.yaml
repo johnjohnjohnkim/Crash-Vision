@@ -1,0 +1,13 @@
+name: m2_gru
+model: m2          # frozen ResNet-18 features in order -> GRU -> P(ego at fault)
+labels: data/labels_v1.csv
+split: splits/split_v1.csv
+hidden: 128        # try 64, 256
+dropout: 0.3       # try 0.1 - 0.5
+lr: 0.001          # try 0.0001 - 0.003
+weight_decay: 0.0001
+batch_size: 32
+epochs: 50
+patience: 8        # early stop after 8 epochs with no val gain
+bidirectional: false
+seeds: [0, 1, 2]
