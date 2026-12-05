@@ -1,0 +1,9 @@
+# Kaggle already has all of these preinstalled; this pins them for the report appendix.
+torch>=2.2
+torchvision>=0.17
+opencv-python>=4.8
+numpy>=1.26
+pandas>=2.0
+scikit-learn>=1.3
+matplotlib>=3.8
+pyyaml>=6.0

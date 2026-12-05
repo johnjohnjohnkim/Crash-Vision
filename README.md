@@ -1,2 +1,73 @@
-# Crash-Vision
-Predicting who’s at fault in car crashes from dashcam video. Classifies the primarily responsible party (ego vehicle, other vehicle, or pedestrian/cyclist) using pretrained video features. CS3346 group project.
+# CrashVision AI
+
+Predicts who is mainly at fault in a crash involving the dashcam car, from a 5-second CCD clip.
+CS3346A Group 2.
+
+## The pipeline in one picture
+
+```
+Crash-1500.txt ──► filter_clips.py ──► data/clips.csv + data/assignments/<name>.txt
+                                              │                    │
+                                              ▼                    ▼
+       videos ──► extract_features.py   (GPU, once)        tools/label_clips.py  (everyone, laptops)
+                         │                                         │
+                         ▼                                         ▼
+               features/<clip>.npy  [50 x 512]            data/labels/<name>.csv
+                         │                                         │
+                         │                          merge_labels.py ──► data/labels_v1.csv
+                         │                          make_splits.py  ──► splits/split_v1.csv  (lock!)
+                         ▼                                         │
+                    train.py --config configs/m{0,1,2}.yaml ◄──────┘
+                         │
+                         ▼
+          results/preds/*.csv + results/experiment_log.csv
+                         │
+                         ▼
+     evaluate.py ──► results/report/ (tables, slices, confusion, coverage, calibration, mistakes)
+```
+
+## Quick start
+
+**Kaggle (GPU, for feature extraction):** open `notebooks/kaggle_run.ipynb` on Kaggle and follow the cells.
+
+**Labelling (your laptop):**
+```bash
+pip install opencv-python pandas
+# download the CCD dataset from Kaggle and unzip it, then:
+python tools/label_clips.py --name jade --videos ~/Downloads/CarCrash/videos/Crash-1500
+```
+Keys: `1` dashcam car at fault, `2` other car at fault, `3` unclear, `4` exclude, `r` replay,
+`s` slow motion, `b` back, `q` quit. Progress saves after every clip. Commit `data/labels/<name>.csv` when done.
+
+**Training (anywhere, CPU is fine once features exist):**
+```bash
+pip install -r requirements.txt
+export FEATURES_DIR=/path/to/features        # unzip features.zip from the Kaggle output
+python src/merge_labels.py --version v1      # one person, once all label files are in
+python src/make_splits.py                    # one person, ONCE. Commit the result.
+python src/train.py --config configs/m0.yaml
+python src/train.py --config configs/m1.yaml
+python src/train.py --config configs/m2_gru.yaml
+python src/evaluate.py --runs m0 m1 m2_gru --main m2_gru --split val
+```
+When tuning is finished, rerun each `train.py` with `--final` and evaluate with `--split test`.
+
+## Labelling guide (agree on this before anyone starts)
+
+Watch the whole clip (press `s` for slow motion on the last 2 seconds, where the crash is).
+Ask: **whose move made the crash happen?**
+
+| Pick | When |
+|---|---|
+| `ego` (1) | Dashcam car rear-ends someone, runs a red/stop, turns across oncoming traffic, drifts or changes lanes into another car, is clearly speeding into a hazard |
+| `other` (2) | Other car rear-ends or sideswipes the dashcam car, cuts in front with no room, runs a red/stop, pulls out of a side road or driveway into the dashcam car |
+| `unclear` (3) | You genuinely can't tell, it's about 50/50, or the key moment is off-screen |
+| `exclude` (4) | 3+ vehicles, dashcam car not actually hit, not a crash, or the crash is with a pedestrian, cyclist or object only |
+
+Don't overthink it: if it takes more than ~30 seconds, it's `unclear`.
+
+## Rules that keep results honest
+- Never look at test scores while tuning. `--final` is for the last run only.
+- Never edit `splits/split_v1.csv` after it's committed.
+- No horizontal flips (mirroring changes which side of the road traffic drives on).
+- New labels → new version (`labels_v2.csv`), never overwrite `labels_v1.csv`.
