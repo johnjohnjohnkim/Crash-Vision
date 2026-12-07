@@ -52,6 +52,18 @@ python src/evaluate.py --runs m0 m1 m2_gru --main m2_gru --split val
 ```
 When tuning is finished, rerun each `train.py` with `--final` and evaluate with `--split test`.
 
+## Demo
+
+```bash
+python src/save_model.py                          # once: trains m2_gru on the train split -> models/m2_gru_demo.pt
+python demo.py --sample val --out demo.mp4        # random validation clip, writes a video with the verdict on it
+python demo.py --clip 000446 --show               # a specific clip, plays in a window (q to quit)
+python demo.py --video my_dashcam.mp4             # any dashcam video
+```
+It prints who the model leans towards, a temperature-calibrated confidence, and "uncertain, needs human review" below 65%.
+For a CCD clip it also shows the human label and which split the clip is in. Demo on **val** clips, or on **test** clips only
+after the final run; train clips are not an honest example. Decision-support prototype, not a legal fault determination.
+
 ## Labelling guide (agree on this before anyone starts)
 
 Watch the whole clip (press `s` for slow motion on the last 2 seconds, where the crash is).
