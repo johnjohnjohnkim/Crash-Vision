@@ -1,5 +1,5 @@
 python 3.11.9 on macOS-27.0-arm64-arm-64bit
-git commit: 55fa092fe1c76afe0e563798fa8600f79f89073d  branch: pipeline
+git commit: 9f1e855384b036d23ef574df3986ee55814e3fcd  branch: pipeline
 
 torch==2.11.0
 torchvision==0.26.0

@@ -1,11 +1,11 @@
 clip_id,truth,pred,confidence,timing,weather,what_it_missed
-000758,ego,other,0.9738541822,Day,Normal,
-000103,ego,other,0.8816882763333334,Day,Snowy,
-000531,ego,other,0.836740888,Night,Snowy,
-001396,other,ego,0.8316033666666667,Day,Normal,
-001247,other,ego,0.7988661433333334,Day,Normal,
-000899,other,ego,0.7939773099999999,Day,Normal,
-000231,other,ego,0.79189019,Night,Normal,
-000530,other,ego,0.7918594433333334,Day,Normal,
-000854,other,ego,0.72869372,Day,Normal,
-000873,other,ego,0.7160456333333333,Day,Normal,
+000217,ego,other,0.9716075445333332,Day,Normal,"DRAFT (verify): wet overcast road; a car appears at the left front in the middle frames, then the camera swings to a wall. Side approach plus sudden camera motion, no lead car to anchor on."
+000577,ego,other,0.9418674315,Day,Normal,DRAFT (verify): looks like a motorcycle/scooter camera (black mount in view at the bottom); a car approaches from the front-right. Viewpoint unlike the car dashcams the model mostly saw.
+000260,ego,other,0.939965291,Day,Normal,"DRAFT (verify): busy junction; a blue car crosses from the left, a scooter/motorbike is ahead, and a top-case-like object appears in later frames (possibly a motorbike camera). Several vehicles, so the key one is hard to isolate."
+001013,ego,other,0.9397596978333334,Day,Normal,"DRAFT (verify): ego closes on a truck ahead (rear-end). Looks like ordinary following until the last frame, which is a close-up of the truck."
+000056,ego,other,0.9280211113333332,Day,Snowy,"DRAFT (verify): ego closes on a large SUV ahead on a snowy road; the vehicle fills the frame only in the last frames, after a long uneventful approach."
+001422,ego,other,0.921781969,Day,Snowy,"DRAFT (verify): snowy low-contrast road; ego closes on a dark car ahead (Honda visible at the end). Rear-end, cue arrives in the last frame."
+000792,ego,other,0.9217048716666668,Day,Normal,DRAFT (verify): motorcycle camera (handlebar and mirror in view); a white car crosses/turns in from the right and the collision happens in the last two frames.
+000795,ego,other,0.9201433936666666,Day,Normal,"DRAFT (verify): motorcycle-style camera view at a wide intersection; nothing unusual until the last frames, so there is little for whole-frame features to pick up."
+000603,ego,other,0.871641172,Day,Normal,DRAFT (verify): a car comes in from the right across a junction/curve; the crash is a close-up in the very last frame.
+000574,ego,other,0.8593914506666667,Day,Normal,DRAFT (verify): side street with distant vehicles; fault cue (a person and a close vehicle) appears only in the last frame.
