@@ -3,6 +3,10 @@
 Predicts who is mainly at fault in a crash involving the dashcam car, from a 5-second CCD clip.
 CS3346A Group 2.
 
+## Contributors & Development
+
+Programmed by **John Kim, James Lee, Ethan Liu, Carmen Choi, and Jade Liu** using pair programming, with much of the core development completed on John's computer during weekly in-person meetings.
+
 ## The pipeline in one picture
 
 ```
