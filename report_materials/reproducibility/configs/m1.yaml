@@ -1,0 +1,4 @@
+name: m1
+model: m1          # frozen ResNet-18 features, averaged, logistic regression
+C: 1.0             # try 0.01, 0.1, 1.0 (smaller = more regularisation)
+seeds: [0, 1, 2]

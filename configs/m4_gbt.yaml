@@ -1,0 +1,8 @@
+name: m4_gbt
+model: m4          # same clip summary as m3 -> gradient-boosted trees
+trees: gbt
+learning_rate: 0.05  # try 0.05, 0.1
+max_depth: 3       # try 3, null
+max_iter: 200
+last_frames: 20
+seeds: [0, 1, 2]
